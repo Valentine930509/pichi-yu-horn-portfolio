@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  const THEME_STORAGE_KEY = "pichi-nthu-theme";
+  const THEME_STORAGE_KEY = "pichi-nthu-theme-v2";
   const ALLOWED_PROTOCOLS = ["https:", "http:", "mailto:"];
 
   /* ==========================================================================
@@ -102,7 +102,7 @@
   }
 
   /* ==========================================================================
-     Theme Management (Default Light for Academic Review)
+     Theme Management (Default Dark)
      ========================================================================== */
 
   function getInitialTheme() {
@@ -112,7 +112,7 @@
     } catch (_) {
       // 略過受限環境
     }
-    return "light";
+    return "dark";
   }
 
   function applyTheme(theme, uiConfig, toggleBtn) {
