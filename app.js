@@ -235,15 +235,33 @@
     const section = document.getElementById("hero");
     const p = data.profile;
 
-    const left = el("div", {}, [
+    const intro = el("div", { className: "hero-intro" }, [
       el("div", { className: "hero-badge", text: p.badge }),
       el("div", { className: "hero-name-row" }, [
         el("h1", { className: "hero-name", text: p.name }),
         el("span", { className: "hero-en", text: p.englishName }),
       ]),
       el("p", { className: "hero-role", text: p.role }),
-      el("p", { className: "hero-summary", text: p.summary }),
     ]);
+
+    const photoNode =
+      p.photo && p.photo.src
+        ? el("figure", { className: "hero-photo-frame" }, [
+            el("img", {
+              className: "hero-photo",
+              attrs: {
+                src: p.photo.src,
+                alt: p.photo.alt || p.name,
+                width: p.photo.width,
+                height: p.photo.height,
+                loading: "eager",
+                decoding: "async",
+              },
+            }),
+          ])
+        : null;
+
+    const summary = el("p", { className: "hero-summary", text: p.summary });
 
     const copyBtn = el("button", {
       type: "button",
@@ -268,7 +286,11 @@
       }
     });
 
-    const right = el("aside", { className: "hero-meta-card" }, [
+    const metaCardClass = photoNode
+      ? "hero-meta-card has-photo"
+      : "hero-meta-card";
+
+    const right = el("aside", { className: metaCardClass }, [
       el("div", { className: "meta-item" }, [
         el("span", { className: "meta-label", text: "EDUCATION" }),
         el("div", { className: "meta-value", text: p.affiliation }),
@@ -302,7 +324,7 @@
     section.appendChild(
       el("div", { className: "container" }, [
         el("div", { className: "hero-top-rule", attrs: { "aria-hidden": "true" } }),
-        el("div", { className: "hero-grid" }, [left, right]),
+        el("div", { className: "hero-grid" }, [intro, photoNode, summary, right]),
       ])
     );
   }
